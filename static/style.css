@@ -1,0 +1,37 @@
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color: #172033;
+  background: #f3f6fb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.contenedor { width: min(1100px, 92%); margin: 36px auto 60px; }
+header { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; margin-bottom:22px; }
+h1 { margin: 4px 0 8px; font-size: clamp(2rem, 5vw, 3.4rem); }
+h2 { margin-top:0; }
+.etiqueta { color:#3f62c7; font-weight:700; margin:0; }
+.panel { background:#fff; border:1px solid #dde4ef; border-radius:18px; padding:22px; margin:18px 0; box-shadow:0 10px 26px rgba(31,45,75,.06); }
+.controles { display:grid; grid-template-columns:1fr 180px auto; gap:14px; align-items:end; }
+label { display:grid; gap:7px; font-weight:650; }
+input { width:100%; padding:11px 12px; border:1px solid #cbd5e1; border-radius:10px; font:inherit; }
+button { border:0; border-radius:10px; padding:11px 16px; font-weight:700; cursor:pointer; background:#315acb; color:white; }
+button.secundario { background:#e8edf8; color:#233657; }
+button.peligro { background:#b83e4b; }
+button:disabled { opacity:.45; cursor:not-allowed; }
+.fila-titulo { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(215px,1fr)); gap:14px; }
+.boleto { border:1px solid #dbe2ec; border-radius:14px; padding:16px; }
+.boleto h3 { margin:0 0 10px; font-size:1.4rem; }
+.estado { font-weight:800; margin-bottom:6px; }
+.DISPONIBLE { color:#168353; }
+.APARTADO { color:#ad6800; }
+.VENDIDO { color:#b12b3a; }
+.acciones { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.acciones button { font-size:.88rem; padding:8px 10px; }
+.inline { display:flex; gap:10px; max-width:430px; }
+pre { white-space:pre-wrap; background:#111827; color:#e5eefc; border-radius:12px; padding:16px; min-height:100px; overflow:auto; }
+a { color:#315acb; }
+@media (max-width:760px) {
+  header { flex-direction:column; }
+  .controles { grid-template-columns:1fr; }
+}

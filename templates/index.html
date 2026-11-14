@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boletos REST</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="contenedor">
+    <header>
+      <div>
+        <p class="etiqueta">Sistemas Distribuidos · Práctica 6</p>
+        <h1>Servicio Web de Boletos</h1>
+        <p>Cliente web consumiendo una API REST mediante HTTP y JSON.</p>
+      </div>
+      <button id="actualizar">Actualizar</button>
+    </header>
+
+    <section class="panel controles">
+      <label>
+        Nombre del cliente
+        <input id="cliente" value="Isaac" maxlength="50">
+      </label>
+      <label>
+        Número de boletos
+        <input id="cantidad" type="number" min="1" max="200" value="5">
+      </label>
+      <button id="reiniciar">Crear / reiniciar boletos</button>
+    </section>
+
+    <section class="panel">
+      <div class="fila-titulo">
+        <h2>Boletos</h2>
+        <span id="resumen"></span>
+      </div>
+      <div id="boletos" class="grid"></div>
+    </section>
+
+    <section class="panel prueba">
+      <h2>Prueba de concurrencia</h2>
+      <p>Cinco clientes intentan apartar el mismo boleto al mismo tiempo.</p>
+      <div class="inline">
+        <input id="boletoPrueba" value="B1">
+        <button id="concurrencia">Ejecutar prueba</button>
+      </div>
+      <pre id="salida">Sin ejecutar.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>API</h2>
+      <p>Documentación automática: <a href="/docs" target="_blank">/docs (Swagger)</a></p>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

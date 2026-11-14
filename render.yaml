@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: servicio-web-boletos
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/salud
+    envVars:
+      - key: NUM_BOLETOS
+        value: 5
+      - key: RESERVA_SEGUNDOS
+        value: 30
+      - key: DATA_DIR
+        value: /data

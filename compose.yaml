@@ -1,0 +1,19 @@
+services:
+  boletos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: servicio-boletos
+    ports:
+      - "${APP_PORT:-8001}:8000"
+    environment:
+      PORT: 8000
+      NUM_BOLETOS: ${NUM_BOLETOS:-5}
+      RESERVA_SEGUNDOS: ${RESERVA_SEGUNDOS:-30}
+      DATA_DIR: /data
+    volumes:
+      - boletos_data:/data
+    restart: unless-stopped
+
+volumes:
+  boletos_data:
