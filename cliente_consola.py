@@ -1,10 +1,11 @@
 import argparse
+import os
 import json
 import requests
 
 parser = argparse.ArgumentParser(description="Cliente de consola para la API REST de boletos")
 parser.add_argument("accion", choices=["listar", "apartar", "comprar", "cancelar", "configurar"])
-parser.add_argument("--servidor", default="http://127.0.0.1:8000")
+parser.add_argument("--servidor", default=os.getenv("API_URL", "http://127.0.0.1:8001"))
 parser.add_argument("--cliente", default="Isaac")
 parser.add_argument("--boleto", default="B1")
 parser.add_argument("--cantidad", type=int, default=5)
