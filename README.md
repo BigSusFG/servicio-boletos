@@ -52,9 +52,9 @@ docker compose ps
 ```
 
 ### 5. Abrir la aplicacion
-- Web: `http://localhost:8000`
-- Swagger: `http://localhost:8000/docs`
-- Health check: `http://localhost:8000/api/salud`
+- Web: `http://localhost:8001`
+- Swagger: `http://localhost:8001/docs`
+- Health check: `http://localhost:8001/api/salud`
 
 ### 6. Ver logs
 ```bash
@@ -75,7 +75,7 @@ docker compose down -v
 
 | Variable | Valor por defecto | Descripcion |
 |---|---:|---|
-| `APP_PORT` | `8000` | Puerto publicado por Docker Compose. |
+| `APP_PORT` | `8001` | Puerto publicado por Docker Compose. |
 | `NUM_BOLETOS` | `5` | Cantidad inicial de boletos cuando no existe estado previo. |
 | `RESERVA_SEGUNDOS` | `30` | Duracion de una reserva temporal. |
 | `DATA_DIR` | `/data` en Docker | Carpeta donde se guarda `boletos.json`. |
@@ -84,6 +84,8 @@ docker compose down -v
 Docker Compose utiliza un volumen llamado `boletos_data` para conservar `boletos.json` aunque el contenedor sea recreado.
 
 ## Ejecutar sin Docker
+
+El servidor directo usa el puerto 8000; para clientes y pruebas define `API_URL=http://127.0.0.1:8000`.
 
 ### Instalar dependencias
 ```bash
@@ -128,6 +130,9 @@ git push -u origin main
 Si el repositorio ya existe localmente, omite `git init` y configura solamente el remoto que corresponda.
 
 ## Despliegue en nube
+
+En una VM Ubuntu de AWS, Azure o GCP, instala Docker Engine, Compose y Git; clona la rama `cloud-ready` y ejecuta `docker compose up -d --build`. Por defecto se publica solo en loopback (127.0.0.1). Desde tu PC usa `ssh -L 8001:127.0.0.1:8001 usuario@IP_VM` y abre http://localhost:8001. Para acceso externo usa un proxy HTTPS con autenticacion; la API permite reiniciar el inventario y no debe exponerse sin proteccion. Conserva una sola replica y un solo worker porque el bloqueo y el estado residen en el proceso. La prueba de concurrencia reinicia el inventario: ejecutala solo sobre datos de demostracion. Para una URL remota, configura `API_URL` antes de ejecutar los scripts.
+
 
 ### Render
 El proyecto incluye `render.yaml` y `Dockerfile`. Al conectar el repositorio en Render puede construirse directamente como servicio Docker. El endpoint de salud es `/api/salud`.
