@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     container_name: servicio-boletos
     ports:
-      - "${APP_PORT:-8001}:8000"
+      - "${APP_BIND:-127.0.0.1}:${APP_PORT:-8001}:8000"
     environment:
       PORT: 8000
       NUM_BOLETOS: ${NUM_BOLETOS:-5}
